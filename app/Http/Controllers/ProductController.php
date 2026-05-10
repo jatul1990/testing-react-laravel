@@ -11,7 +11,7 @@ class ProductController extends Controller
     {
         return response()->json(Product::all());
     }
-    
+
     public function getProduct($id)
     {
         $product = Product::find($id);
@@ -20,7 +20,7 @@ class ProductController extends Controller
         }
         return response()->json($product);
     }
-    
+
     public function addProduct(Request $request)
     {
         $validated = $request->validate([
@@ -35,17 +35,17 @@ class ProductController extends Controller
             'discount' => 'nullable|integer|min:0|max:100',
             'category' => 'required|string'
         ]);
-        
+
         $product = Product::create($validated);
         return response()->json($product, 201);
     }
-    
+
     public function getByCategory($category)
     {
         $products = Product::where('category', $category)->get();
         return response()->json($products);
     }
-    
+
     public function getTopRated()
     {
         $products = Product::where('rating', '>=', 4)
@@ -53,7 +53,7 @@ class ProductController extends Controller
             ->get();
         return response()->json($products);
     }
-    
+
     public function getBestSellers()
     {
         $products = Product::orderByRaw('CAST(orders AS UNSIGNED) DESC')
@@ -61,7 +61,7 @@ class ProductController extends Controller
             ->get();
         return response()->json($products);
     }
-    
+
     public function searchProducts(Request $request)
     {
         $query = $request->get('q');
@@ -70,11 +70,11 @@ class ProductController extends Controller
             ->get();
         return response()->json($products);
     }
-    
+
     public function filterProducts(Request $request)
     {
         $query = Product::query();
-        
+
         if ($request->has('minPrice')) {
             $query->where('sellPrice', '>=', $request->minPrice);
         }
@@ -87,10 +87,10 @@ class ProductController extends Controller
         if ($request->has('rating')) {
             $query->where('rating', '>=', $request->rating);
         }
-        
+
         return response()->json($query->get());
     }
-    
+
     public function listOfProducts($list)
     {
         switch($list) {
